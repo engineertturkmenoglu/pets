@@ -1,0 +1,9 @@
+.DS_Store
+src/.env
+src/vendor/
+src/node_modules/
+.phpunit.result.cache
+
+.claude/settings.local.json
+.phpunit.result.cache
+.DS_Store

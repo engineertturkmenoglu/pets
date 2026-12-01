@@ -1,0 +1,634 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../**/*.blade.php';
+@source '../**/*.js';
+
+@theme {
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+}
+
+/* Ana sayfa — zengin animasyonlar */
+@keyframes welcome-hero-in {
+    from {
+        opacity: 0;
+        transform: translateY(18px) scale(0.96) rotate(-0.5deg);
+        filter: blur(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1) rotate(0);
+        filter: blur(0);
+    }
+}
+
+@keyframes welcome-panel-in {
+    from {
+        opacity: 0;
+        transform: translateX(36px) scale(0.94) rotate(1deg);
+    }
+    to {
+        opacity: 1;
+        transform: translateX(0) scale(1) rotate(0);
+    }
+}
+
+/* Ana sayfa arka plan — sürekli akan renk */
+@keyframes welcome-bg-flow-move {
+    0% {
+        background-position: 0% 0%;
+    }
+    25% {
+        background-position: 100% 0%;
+    }
+    50% {
+        background-position: 100% 100%;
+    }
+    75% {
+        background-position: 0% 100%;
+    }
+    100% {
+        background-position: 0% 0%;
+    }
+}
+
+@keyframes welcome-orb-drift-a {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    33% {
+        transform: translate(18px, -22px) scale(1.06);
+    }
+    66% {
+        transform: translate(-12px, 14px) scale(0.96);
+    }
+}
+
+@keyframes welcome-orb-drift-b {
+    0%,
+    100% {
+        transform: translate(0, 0) scale(1);
+    }
+    50% {
+        transform: translate(-24px, 18px) scale(1.08);
+    }
+}
+
+@keyframes welcome-orb-drift-c {
+    0%,
+    100% {
+        transform: translate(0, 0) rotate(0deg);
+    }
+    50% {
+        transform: translate(10px, 20px) rotate(8deg);
+    }
+}
+
+@keyframes welcome-text-shine {
+    0%,
+    100% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+@keyframes welcome-icon-bob {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-4px);
+    }
+}
+
+@keyframes welcome-shimmer-line {
+    0% {
+        transform: translateX(-120%) skewX(-12deg);
+    }
+    100% {
+        transform: translateX(220%) skewX(-12deg);
+    }
+}
+
+@keyframes welcome-pulse-ring {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(20, 184, 166, 0.35);
+    }
+    50% {
+        box-shadow: 0 0 0 12px rgba(20, 184, 166, 0);
+    }
+}
+
+/* Ana sayfa — kalıcı (döngüsel) hareket */
+@keyframes welcome-mock-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
+}
+
+@keyframes welcome-top-line-sweep {
+    0%,
+    100% {
+        opacity: 0.55;
+        transform: scaleX(0.92);
+    }
+    50% {
+        opacity: 1;
+        transform: scaleX(1);
+    }
+}
+
+@keyframes welcome-trust-icon {
+    0%,
+    100% {
+        transform: translateY(0);
+        opacity: 1;
+    }
+    50% {
+        transform: translateY(-2px);
+        opacity: 0.92;
+    }
+}
+
+@keyframes welcome-badge-glow {
+    0%,
+    100% {
+        box-shadow: 0 0 0 0 rgba(45, 212, 191, 0.12);
+    }
+    50% {
+        box-shadow: 0 0 20px 2px rgba(45, 212, 191, 0.18);
+    }
+}
+
+/* Giriş ekranı (SPA) */
+@keyframes login-form-in {
+    from {
+        opacity: 0;
+        transform: translateY(22px) scale(0.97);
+        filter: blur(6px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+@keyframes login-bg-shift {
+    0%,
+    100% {
+        opacity: 1;
+    }
+    50% {
+        opacity: 0.92;
+    }
+}
+
+@layer utilities {
+    /*
+     * SPA / panel — bembeyaz yerine teal-cyan-slate tonları
+     */
+    .app-shell-gradient {
+        background-image: linear-gradient(165deg, #ecfdf5 0%, #e0f2fe 38%, #f1f5f9 72%, #e0e7ff 100%);
+    }
+    .app-sidebar-surface {
+        background: linear-gradient(
+            165deg,
+            rgba(255, 255, 255, 0.96) 0%,
+            rgba(240, 253, 250, 0.88) 38%,
+            rgba(224, 242, 254, 0.72) 100%
+        );
+        border-color: rgba(45, 212, 191, 0.28);
+        box-shadow:
+            inset 0 1px 0 rgba(255, 255, 255, 0.75),
+            8px 0 32px -12px rgba(13, 148, 136, 0.18);
+    }
+    .app-header-bar {
+        background: linear-gradient(90deg, rgba(240, 253, 250, 0.85) 0%, rgba(236, 254, 255, 0.65) 45%, rgba(241, 245, 249, 0.9) 100%);
+        border-color: rgba(45, 212, 191, 0.2);
+    }
+    .app-card-tint {
+        border-color: rgba(45, 212, 191, 0.28);
+        background: linear-gradient(145deg, rgba(255, 255, 255, 0.88) 0%, rgba(240, 253, 250, 0.48) 52%, rgba(224, 242, 254, 0.38) 100%);
+        box-shadow: 0 1px 3px rgba(15, 118, 110, 0.07);
+    }
+    .app-card-tint-deep {
+        border-color: rgba(6, 182, 212, 0.22);
+        background: linear-gradient(155deg, rgba(240, 253, 250, 0.75) 0%, rgba(224, 242, 254, 0.55) 50%, rgba(238, 242, 255, 0.65) 100%);
+    }
+    .app-notify-panel {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.95) 0%, rgba(240, 253, 250, 0.45) 55%, rgba(224, 242, 254, 0.35) 100%);
+        border-color: rgba(45, 212, 191, 0.25);
+    }
+
+    @media (prefers-reduced-motion: no-preference) {
+        .welcome-fade-up {
+            animation: welcome-hero-in 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .welcome-delay-1 {
+            animation-delay: 0.06s;
+        }
+        .welcome-delay-2 {
+            animation-delay: 0.12s;
+        }
+        .welcome-delay-3 {
+            animation-delay: 0.18s;
+        }
+        .welcome-delay-4 {
+            animation-delay: 0.24s;
+        }
+        .welcome-delay-5 {
+            animation-delay: 0.3s;
+        }
+        .welcome-delay-6 {
+            animation-delay: 0.36s;
+        }
+        .welcome-delay-7 {
+            animation-delay: 0.42s;
+        }
+
+        .welcome-panel-in {
+            animation: welcome-panel-in 1.1s cubic-bezier(0.16, 1, 0.32, 1) both;
+        }
+        .welcome-panel-delay {
+            animation-delay: 0.28s;
+        }
+
+        .welcome-bg-flow {
+            background-color: #f8fafc;
+            background-image: linear-gradient(
+                125deg,
+                #f8fafc 0%,
+                #ecfdf5 11%,
+                #e0f2fe 22%,
+                #fae8ff 33%,
+                #ecfeff 44%,
+                #dbeafe 55%,
+                #d1fae5 66%,
+                #e0e7ff 77%,
+                #ccfbf1 88%,
+                #f8fafc 100%
+            );
+            background-size: 320% 320%;
+            animation: welcome-bg-flow-move 28s ease-in-out infinite;
+        }
+
+        /* Yüzen arka plan küreleri */
+        .welcome-orb {
+            border-radius: 50%;
+            filter: blur(48px);
+            animation: welcome-orb-drift-a 18s ease-in-out infinite;
+        }
+        .welcome-orb--b {
+            animation: welcome-orb-drift-b 22s ease-in-out infinite;
+            animation-delay: -4s;
+        }
+        .welcome-orb--c {
+            animation: welcome-orb-drift-c 26s ease-in-out infinite;
+            animation-delay: -8s;
+        }
+
+        /* Başlık gradient parıltı */
+        .welcome-title-gradient {
+            background: linear-gradient(
+                105deg,
+                #0f172a 0%,
+                #0f766e 25%,
+                #0891b2 50%,
+                #0f766e 75%,
+                #0f172a 100%
+            );
+            background-size: 220% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: welcome-text-shine 7s ease-in-out infinite;
+        }
+
+        .welcome-logo-bob {
+            animation: welcome-icon-bob 3.2s ease-in-out infinite;
+        }
+
+        /* İstatistik kutuları */
+        .welcome-stat-card {
+            transition:
+                transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1),
+                box-shadow 0.45s cubic-bezier(0.34, 1.3, 0.64, 1),
+                border-color 0.45s ease;
+        }
+        .welcome-stat-card:hover {
+            transform: translateY(-6px) scale(1.03);
+            box-shadow: 0 20px 40px -12px rgba(15, 118, 110, 0.2);
+        }
+
+        /* Birincil CTA parıltı çizgisi */
+        .welcome-btn-shine {
+            position: relative;
+            overflow: hidden;
+        }
+        .welcome-btn-shine::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            z-index: 1;
+            pointer-events: none;
+            background: linear-gradient(
+                105deg,
+                transparent 0%,
+                rgba(255, 255, 255, 0.35) 45%,
+                transparent 70%
+            );
+            transform: translateX(-120%) skewX(-12deg);
+            animation: welcome-shimmer-line 3.5s ease-in-out infinite;
+        }
+
+        .welcome-btn-pulse {
+            animation: welcome-pulse-ring 2.8s ease-in-out infinite;
+        }
+
+        /* Özellik kartları — hover */
+        .welcome-feature-card {
+            transition:
+                transform 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
+                box-shadow 0.5s cubic-bezier(0.34, 1.3, 0.64, 1),
+                border-color 0.4s ease;
+        }
+        .welcome-feature-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow:
+                0 24px 48px -16px rgba(15, 23, 42, 0.15),
+                0 0 0 1px rgba(45, 212, 191, 0.15);
+        }
+
+        /* Alt CTA — hafif gradient animasyonu */
+        .welcome-cta-glow {
+            background: linear-gradient(
+                125deg,
+                #0f172a 0%,
+                #134e4a 22%,
+                #155e75 48%,
+                #0f766e 72%,
+                #0f172a 100%
+            );
+            background-size: 220% auto;
+            animation: welcome-text-shine 14s ease-in-out infinite;
+        }
+
+        /* Kalıcı: mock kart yüzme, üst çizgi, rozet, güven ikonları */
+        .welcome-mock-float {
+            animation: welcome-mock-float 5.5s ease-in-out infinite;
+        }
+        .welcome-top-line-anim {
+            transform-origin: center;
+            animation: welcome-top-line-sweep 4s ease-in-out infinite;
+        }
+        .welcome-trust-pulse {
+            animation: welcome-trust-icon 3.2s ease-in-out infinite;
+        }
+        .welcome-hero-badge-glow {
+            animation: welcome-badge-glow 3.5s ease-in-out infinite;
+        }
+
+        /* Giriş — sol panel */
+        .login-bg-breathe {
+            animation: login-bg-shift 24s ease-in-out infinite;
+        }
+        .login-orb {
+            border-radius: 50%;
+            filter: blur(48px);
+            animation: welcome-orb-drift-a 19s ease-in-out infinite;
+        }
+        .login-orb--b {
+            animation: welcome-orb-drift-b 23s ease-in-out infinite;
+            animation-delay: -5s;
+        }
+        .login-orb--c {
+            animation: welcome-orb-drift-c 27s ease-in-out infinite;
+            animation-delay: -9s;
+        }
+        .login-fade-up {
+            animation: welcome-hero-in 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .login-delay-1 {
+            animation-delay: 0.06s;
+        }
+        .login-delay-2 {
+            animation-delay: 0.12s;
+        }
+        .login-delay-3 {
+            animation-delay: 0.18s;
+        }
+        .login-delay-4 {
+            animation-delay: 0.24s;
+        }
+        .login-delay-5 {
+            animation-delay: 0.32s;
+        }
+        .login-delay-6 {
+            animation-delay: 0.4s;
+        }
+        .login-delay-7 {
+            animation-delay: 0.48s;
+        }
+        .login-delay-8 {
+            animation-delay: 0.56s;
+        }
+        .login-delay-9 {
+            animation-delay: 0.64s;
+        }
+        .login-title-gradient {
+            background: linear-gradient(
+                105deg,
+                #ffffff 0%,
+                #5eead4 35%,
+                #a5f3fc 55%,
+                #e2e8f0 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            animation: welcome-text-shine 8s ease-in-out infinite;
+        }
+        .login-logo-bob {
+            animation: welcome-icon-bob 3.2s ease-in-out infinite;
+        }
+        .login-stat-card {
+            transition:
+                transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1),
+                box-shadow 0.45s ease,
+                border-color 0.4s ease;
+        }
+        .login-stat-card:hover {
+            transform: translateY(-5px) scale(1.03);
+            box-shadow: 0 16px 36px -10px rgba(0, 0, 0, 0.35);
+        }
+        .login-feature-card {
+            transition:
+                transform 0.45s cubic-bezier(0.34, 1.3, 0.64, 1),
+                box-shadow 0.45s ease,
+                border-color 0.4s ease;
+        }
+        .login-feature-card:hover {
+            transform: translateY(-4px) scale(1.02);
+            box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.4);
+        }
+        .login-violet-glow {
+            animation: welcome-badge-glow 4s ease-in-out infinite;
+        }
+        .login-form-in {
+            animation: login-form-in 0.95s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+        .login-form-delay {
+            animation-delay: 0.12s;
+        }
+        .login-mobile-head {
+            animation: login-form-in 0.85s cubic-bezier(0.22, 1, 0.36, 1) both;
+        }
+
+        [data-welcome-reveal] {
+            opacity: 0;
+            transition:
+                opacity 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                transform 0.95s cubic-bezier(0.22, 1, 0.36, 1),
+                filter 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+            will-change: opacity, transform;
+        }
+
+        [data-welcome-reveal]:not([data-welcome-variant]) {
+            transform: translateY(26px) scale(0.94);
+        }
+
+        [data-welcome-variant='slide-left'] {
+            transform: translateX(-36px) scale(0.95) rotate(-2.5deg);
+        }
+
+        [data-welcome-variant='slide-right'] {
+            transform: translateX(36px) scale(0.95) rotate(2.5deg);
+        }
+
+        [data-welcome-variant='zoom'] {
+            transform: scale(0.82) translateY(28px) rotate(-1deg);
+        }
+
+        [data-welcome-variant='blur'] {
+            transform: translateY(22px) scale(0.97);
+            filter: blur(10px);
+        }
+
+        [data-welcome-reveal].welcome-in-view {
+            opacity: 1;
+            transform: translate(0, 0) scale(1) rotate(0);
+            filter: blur(0);
+            will-change: auto;
+        }
+
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(1) {
+            transition-delay: 0ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(2) {
+            transition-delay: 58ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(3) {
+            transition-delay: 116ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(4) {
+            transition-delay: 174ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(5) {
+            transition-delay: 232ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(6) {
+            transition-delay: 290ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(7) {
+            transition-delay: 348ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(8) {
+            transition-delay: 406ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(9) {
+            transition-delay: 464ms;
+        }
+        [data-welcome-reveal-group] > [data-welcome-reveal]:nth-child(10) {
+            transition-delay: 522ms;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .welcome-fade-up,
+        .welcome-panel-in,
+        .welcome-title-gradient,
+        .welcome-logo-bob,
+        .welcome-btn-shine::after,
+        .welcome-btn-pulse,
+        .welcome-cta-glow,
+        .welcome-bg-flow,
+        .welcome-orb,
+        .welcome-mock-float,
+        .welcome-top-line-anim,
+        .welcome-trust-pulse,
+        .welcome-hero-badge-glow,
+        .login-bg-breathe,
+        .login-orb,
+        .login-fade-up,
+        .login-title-gradient,
+        .login-logo-bob,
+        .login-violet-glow,
+        .login-form-in,
+        .login-mobile-head {
+            animation: none;
+        }
+        .welcome-title-gradient {
+            color: #0f172a;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+        .login-title-gradient {
+            color: #ffffff;
+            background: none;
+            -webkit-background-clip: unset;
+            background-clip: unset;
+        }
+        .welcome-btn-shine::after {
+            display: none;
+        }
+        .welcome-cta-glow {
+            background: linear-gradient(125deg, #0f172a, #134e4a, #0f172a);
+        }
+        .welcome-bg-flow {
+            animation: none;
+            background: #f8fafc;
+            background-image: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
+        }
+        [data-welcome-reveal] {
+            opacity: 1;
+            transform: none;
+            filter: none;
+            transition: none;
+        }
+    }
+}
+
+/* Mobil / notch — yatay taşma önleme, dinamik viewport */
+@layer base {
+    html {
+        -webkit-text-size-adjust: 100%;
+    }
+    #spa {
+        min-height: 100dvh;
+        min-width: 0;
+    }
+}
